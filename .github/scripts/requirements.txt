@@ -1,2 +1,4 @@
+# A new lxml release may publish its source archive before the Linux wheels.
+--only-binary=lxml
 gcovr==8.8
 PyYAML==6.0.3
