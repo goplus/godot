@@ -92,7 +92,8 @@ jobs:
           cache-enabled: 'false'
 
       - name: Install coverage tools
-        run: python3 -m pip install -r .github/scripts/requirements.txt
+        # A new lxml release may publish its source archive before the Linux wheels.
+        run: python3 -m pip install --only-binary=lxml -r .github/scripts/requirements.txt
 
       - name: Verify coverage collection
         run: python3 .github/scripts/spx_coverage_test.py
