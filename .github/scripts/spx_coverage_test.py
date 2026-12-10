@@ -247,9 +247,10 @@ print('Standard C header:', bool(has_header))
 
         with self.subTest("changed header recompiles its consumer"):
             header = self.module / "web/godot_js_spx_util.h"
-            write(header, "inline int spx_inline(int x) {\n  return x * 2 + 0;\n}\n")
-            # Godot's MD5-timestamp decider uses whole seconds.
+            # Read the mtime before rewriting. SCons caches this whole-second value,
+            # so advancing it by two seconds forces a content check.
             stamp = header.stat().st_mtime + 2
+            write(header, "inline int spx_inline(int x) {\n  return x * 2 + 0;\n}\n")
             os.utime(header, (stamp, stamp))
             self.build()
             test_object = self.root / "tests/test_main.o"
